@@ -1,0 +1,71 @@
+==================
+Function Call
+==================
+  S var=$func(arg1, arg2)
+---
+(program
+    (assignment
+      (local_variable)
+      (function_call
+        (arguments
+          (local_variable)
+          (local_variable)))))
+==================
+Function Call vs. Special Variable
+==================
+  S var=$D
+  S var=$D(arg1, arg2)
+---
+(program
+    (assignment
+      (local_variable)
+      (special_variable))
+    (assignment
+      (local_variable)
+      (function_call
+        (arguments
+          (local_variable)
+          (local_variable)))))
+==================
+Lvalue Assignment
+==================
+  SET $EXTRACT(A,B,C)="MUMPS"
+---
+(program
+      (assignment
+        (lvalue_function_call
+          (arguments
+            (local_variable)
+            (local_variable)
+            (local_variable)))
+        (string)))
+==================
+User Defined Function Calls
+==================
+ S VAR1=$$MYFUNC1("string")  ; Call a user defined function
+ S VAR2=$$MYFUNC2^SOMEROUTINE("string")  ; Call a user defined function in a specific routine
+---
+(program
+  (assignment
+    (local_variable)
+    (function_call
+      (arguments
+        (string))))
+  (comment)
+  (assignment
+    (local_variable)
+    (function_call
+      (arguments
+        (string))))
+  (comment))
+==================
+Function Call Without Return Value
+==================
+ DO MYFUNC1  ; Call a user defined function, purely for side-effects
+ DO MYFUNC2^SOMEROUTINE  ; Call a user defined function in a specific routine, purely for side-effects
+---
+(program
+  (do_statement)
+  (comment)
+  (do_statement)
+  (comment))
